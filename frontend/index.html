@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国象棋 - Chinese Chess</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 标题栏 -->
+        <header class="header">
+            <h1 class="title">🇨🇳 中国象棋</h1>
+            <span class="subtitle">Chinese Chess · 人机对弈</span>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 棋盘区域 -->
+            <div class="board-section">
+                <div class="board-wrapper">
+                    <canvas id="chess-board" width="540" height="600"></canvas>
+                    <div class="board-labels">
+                        <!-- 列标签与行标签由 Canvas 绘制 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 侧边栏 -->
+            <div class="sidebar">
+                <!-- 游戏信息 -->
+                <div class="panel info-panel">
+                    <h3>📋 局面信息</h3>
+                    <div class="info-row">
+                        <span class="info-label">当前方：</span>
+                        <span id="current-player" class="info-value">红方</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">回合数：</span>
+                        <span id="move-count" class="info-value">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">状态：</span>
+                        <span id="game-status" class="info-value status-normal">对局中</span>
+                    </div>
+                    <div id="check-warning" class="check-warning hidden">
+                        ⚠️ 将军！
+                    </div>
+                </div>
+
+                <!-- AI 推荐面板 -->
+                <div class="panel recommend-panel">
+                    <h3>🤖 AI 推荐走法</h3>
+                    <div id="recommend-list" class="recommend-list">
+                        <div class="recommend-placeholder">
+                            点击下方按钮获取 AI 推荐
+                        </div>
+                    </div>
+                    <button id="btn-recommend" class="btn btn-recommend">
+                        💡 获取 AI 推荐
+                    </button>
+                </div>
+
+                <!-- 控制按钮 -->
+                <div class="panel control-panel">
+                    <h3>🎮 操作</h3>
+                    <div class="btn-group">
+                        <button id="btn-new-game" class="btn btn-primary">🔄 新游戏</button>
+                        <button id="btn-undo" class="btn btn-warning">↩️ 悔棋</button>
+                        <button id="btn-ai-move" class="btn btn-info">🤖 AI 走一步</button>
+                    </div>
+                </div>
+
+                <!-- 走法历史 -->
+                <div class="panel history-panel">
+                    <h3>📜 走法历史</h3>
+                    <div id="history-list" class="history-list">
+                        <div class="history-placeholder">等待开局...</div>
+                    </div>
+                </div>
+
+                <!-- 引擎信息 -->
+                <div class="panel engine-panel">
+                    <h3>⚙️ 引擎信息</h3>
+                    <div id="engine-info" class="engine-info">加载中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+/* ============================================================
+   中国象棋 - Chinese Chess — 样式表
+   ============================================================ */
+
+/* === 基础设置 === */
+:root {
+    --bg-primary: #f5e6d3;
+    --bg-panel: #faf3e6;
+    --border-color: #c9a96e;
+    --text-primary: #3d2b1f;
+    --text-secondary: #6b5a4e;
+    --accent-red: #c0392b;
+    --accent-gold: #d4a017;
+    --accent-green: #27ae60;
+    --btn-primary: #8b4513;
+    --btn-warning: #e67e22;
+    --btn-info: #2980b9;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    --radius: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: linear-gradient(135deg, #d4c3a3 0%, #e8d5b7 30%, #f0e2c8 60%, #d4c3a3 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--text-primary);
+}
+
+/* === 布局 === */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.title {
+    font-size: 2.2em;
+    color: var(--accent-red);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 0.9em;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+}
+
+.main-content {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* === 棋盘区域 === */
+.board-section {
+    flex-shrink: 0;
+}
+
+.board-wrapper {
+    background: #deb887;
+    border: 4px solid #8b4513;
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow), inset 0 0 40px rgba(139, 69, 19, 0.1);
+}
+
+#chess-board {
+    display: block;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* === 侧边栏 === */
+.sidebar {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+/* === 面板 === */
+.panel {
+    background: var(--bg-panel);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.panel h3 {
+    font-size: 1.05em;
+    color: var(--accent-red);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+    letter-spacing: 2px;
+}
+
+/* === 信息面板 === */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.95em;
+}
+
+.info-label {
+    color: var(--text-secondary);
+}
+
+.info-value {
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.status-normal { color: var(--accent-green); }
+.status-over { color: var(--accent-red); font-weight: bold; }
+
+.check-warning {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #ffeaa7;
+    border: 1px solid #fdcb6e;
+    border-radius: 6px;
+    color: #d63031;
+    font-weight: bold;
+    text-align: center;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* === AI 推荐面板 === */
+.recommend-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.recommend-placeholder,
+.history-placeholder {
+    color: #aaa;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+.recommend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    margin: 4px 0;
+    background: #fffdf7;
+    border: 1px solid #e8d5b7;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.recommend-item:hover {
+    background: #fff3cd;
+    border-color: var(--accent-gold);
+    transform: translateX(4px);
+}
+
+.recommend-item .move-text {
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.recommend-item .move-score {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+}
+
+.recommend-item .score-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.score-good {
+    background: #d4edda;
+    color: #155724;
+}
+
+.score-bad {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.recommend-highlight {
+    animation: highlightMove 1.5s ease-in-out;
+}
+
+@keyframes highlightMove {
+    0%, 100% { background: transparent; }
+    50% { background: rgba(255, 215, 0, 0.4); }
+}
+
+/* === 按钮 === */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    margin-bottom: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    background: var(--btn-primary);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--btn-warning);
+    color: white;
+}
+
+.btn-info {
+    background: var(--btn-info);
+    color: white;
+}
+
+.btn-recommend {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-group .btn:last-child {
+    margin-bottom: 0;
+}
+
+/* === 走法历史 === */
+.history-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 6px 8px;
+    margin: 2px 0;
+    border-radius: 4px;
+    font-size: 0.9em;
+    display: flex;
+    justify-content: space-between;
+}
+
+.history-item:nth-child(odd) {
+    background: #fdf8f0;
+}
+
+.history-item .move-num {
+    color: var(--text-secondary);
+    font-size: 0.85em;
+}
+
+.history-item .move-desc {
+    font-weight: bold;
+}
+
+/* === 引擎信息 === */
+.engine-info {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* === Toast 提示 === */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background: #333;
+    color: white;
+    border-radius: 8px;
+    font-size: 0.95em;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+.toast.error {
+    background: #e74c3c;
+}
+
+.toast.success {
+    background: #27ae60;
+}
+
+/* === 响应式 === */
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-width: 540px;
+    }
+
+    .board-wrapper {
+        padding: 8px;
+    }
+
+    #chess-board {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* === 通用工具类 === */
+.hidden {
+    display: none !important;
+}
+
+/* === 滚动条美化 === */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-gold);
+}
